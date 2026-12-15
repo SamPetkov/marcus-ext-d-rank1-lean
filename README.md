@@ -4,6 +4,20 @@
 
 For a positive semidefinite block matrix, compare the permanent of the matrix of block permanents with the permanent of the original matrix. Passing to the absolute values of the block permanents gives an intermediate expression. The [rank-one proof](ExtensionD/RankOneDiagonalMarcus.lean) uses this intermediate expression to track equality as well as the inequalities.
 
+<!-- mathematical-illustration -->
+## How much does it matter that three rows are identical?
+
+Take two unit vectors with inner product $r$ and make three copies of each. Their pairwise inner products form a $6\times6$ matrix $A$. Its **permanent** sums products that use one entry in every row and column. If $j$ rows from the first group use columns in the second, exactly $j$ rows must cross back. Each such product contributes $r^{2j}$ for real $r$. Replacing each block by its permanent keeps only $j=0$ and $j=3$.
+
+Petkov’s preprint treats complex Hermitian positive semidefinite matrices with any number of groups of the same size $k\ge2$, provided each diagonal block has rank at most one. The full permanent still bounds the permanent obtained after replacing each block by the **absolute value** of its permanent. The Lean proof uses a Gaussian estimate and an entropy bound as hypotheses.
+
+![A six-by-six matrix changes with the correlation while four rows of dots show the weights for zero, one, two or three crossings each way.](docs/intuition/motion.gif)
+
+Each circle on the right represents 36 matchings with the same product, so its filled area shows that product and the displayed totals are permanents divided by 36.
+
+[Reproduce the animation](docs/intuition/make_motion.py)
+<!-- /mathematical-illustration -->
+
 ## What the proof covers
 
 **The main comparison in Lean requires analytic inputs.** Inspect `GaussianSubharmonicBoundRankOne` and `AnariRezaeiEntropyBound` in the theorem context. The equality statement also has a nonzero-diagonal hypothesis. The proof does not cover arbitrary ranks of the diagonal blocks.
